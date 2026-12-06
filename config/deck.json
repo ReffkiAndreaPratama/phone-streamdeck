@@ -1,0 +1,166 @@
+{
+    "port":  8735,
+    "pages":  [
+                  {
+                      "id":  "main",
+                      "name":  "Utama",
+                      "buttons":  [
+                                      {
+                                          "id":  "b1",
+                                          "label":  "Mute Mic",
+                                          "icon":  "??",
+                                          "color":  "#e74c3c",
+                                          "action":  {
+                                                         "type":  "toggle",
+                                                         "on":  {
+                                                                    "type":  "hotkey",
+                                                                    "keys":  "ctrl+shift+m",
+                                                                    "focusWindow":  ""
+                                                                },
+                                                         "off":  {
+                                                                     "type":  "hotkey",
+                                                                     "keys":  "",
+                                                                     "focusWindow":  ""
+                                                                 }
+                                                     },
+                                          "size":  "normal",
+                                          "confirm":  true,
+                                          "actionHold":  {
+                                                             "type":  "text",
+                                                             "text":  "halo hold",
+                                                             "focusWindow":  ""
+                                                         }
+                                      },
+                                      {
+                                          "id":  "b2",
+                                          "label":  "Play / Pause",
+                                          "icon":  "??",
+                                          "color":  "#3498db",
+                                          "action":  {
+                                                         "type":  "hotkey",
+                                                         "keys":  "playpause"
+                                                     },
+                                          "size":  "normal",
+                                          "confirm":  false
+                                      },
+                                      {
+                                          "id":  "b3",
+                                          "label":  "Vol ?",
+                                          "icon":  "??",
+                                          "color":  "#16a085",
+                                          "action":  {
+                                                         "type":  "hotkey",
+                                                         "keys":  "volumedown"
+                                                     },
+                                          "size":  "normal",
+                                          "confirm":  false
+                                      },
+                                      {
+                                          "id":  "b4",
+                                          "label":  "Vol +",
+                                          "icon":  "??",
+                                          "color":  "#27ae60",
+                                          "action":  {
+                                                         "type":  "hotkey",
+                                                         "keys":  "volumeup"
+                                                     },
+                                          "size":  "normal",
+                                          "confirm":  false
+                                      },
+                                      {
+                                          "id":  "b5",
+                                          "label":  "Notepad",
+                                          "icon":  "??",
+                                          "color":  "#8e44ad",
+                                          "action":  {
+                                                         "type":  "app",
+                                                         "target":  "notepad.exe"
+                                                     },
+                                          "size":  "normal",
+                                          "confirm":  false
+                                      },
+                                      {
+                                          "id":  "b6",
+                                          "label":  "Lock PC",
+                                          "icon":  "??",
+                                          "color":  "#c0392b",
+                                          "action":  {
+                                                         "type":  "command",
+                                                         "command":  "rundll32.exe user32.dll,LockWorkStation"
+                                                     },
+                                          "size":  "normal",
+                                          "confirm":  false
+                                      },
+                                      {
+                                          "id":  "b7",
+                                          "label":  "OBS Record",
+                                          "icon":  "??",
+                                          "color":  "#d35400",
+                                          "size":  "wide",
+                                          "action":  {
+                                                         "type":  "obs",
+                                                         "host":  "127.0.0.1",
+                                                         "port":  4455,
+                                                         "password":  "",
+                                                         "requestType":  "ToggleRecord",
+                                                         "requestData":  ""
+                                                     },
+                                          "confirm":  false
+                                      }
+                                  ]
+                  },
+                  {
+                      "id":  "media",
+                      "name":  "Media",
+                      "buttons":  [
+                                      {
+                                          "id":  "m1",
+                                          "label":  "Prev",
+                                          "icon":  "??",
+                                          "color":  "#34495e",
+                                          "action":  {
+                                                         "type":  "hotkey",
+                                                         "keys":  "prevtrack"
+                                                     },
+                                          "size":  "normal",
+                                          "confirm":  false
+                                      },
+                                      {
+                                          "id":  "m2",
+                                          "label":  "Next",
+                                          "icon":  "??",
+                                          "color":  "#34495e",
+                                          "action":  {
+                                                         "type":  "hotkey",
+                                                         "keys":  "nexttrack"
+                                                     },
+                                          "size":  "normal",
+                                          "confirm":  false
+                                      },
+                                      {
+                                          "id":  "m3",
+                                          "label":  "Senyap",
+                                          "icon":  "??",
+                                          "color":  "#7f8c8d",
+                                          "action":  {
+                                                         "type":  "hotkey",
+                                                         "keys":  "volumemute"
+                                                     },
+                                          "size":  "normal",
+                                          "confirm":  false
+                                      },
+                                      {
+                                          "id":  "m4",
+                                          "label":  "Jam",
+                                          "icon":  "??",
+                                          "color":  "#f1c40f",
+                                          "size":  "wide",
+                                          "action":  {
+                                                         "type":  "clock"
+                                                     },
+                                          "confirm":  false
+                                      }
+                                  ]
+                  }
+              ]
+}

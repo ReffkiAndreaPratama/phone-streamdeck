@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3efe6">
+  <title>DECK/HP · Config Console</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="editor-body">
+  <header class="editor-header">
+    <div class="editor-title">
+      <span class="wordmark"><span class="led on"></span>DECK<span class="dim">/HP</span></span>
+      <p class="sub">Config Console</p>
+    </div>
+    <div class="editor-actions">
+      <span id="saveStatus" class="save-status">Tersimpan</span>
+      <button class="btn btn-ghost btn-small" id="undoBtn" title="Undo (Ctrl+Z)">↶ Undo</button>
+      <button class="btn btn-ghost btn-small" id="redoBtn" title="Redo (Ctrl+Y)">↷ Redo</button>
+      <button class="btn btn-ghost btn-small" id="previewBtn" title="Pratinjau tampilan HP">Preview</button>
+      <button class="btn btn-ghost btn-small" id="importBtn">Impor</button>
+      <button class="btn btn-ghost btn-small" id="exportBtn">Ekspor</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+    </div>
+  </header>
+
+  <main class="editor-layout">
+    <aside class="panel pages-panel">
+      <div class="panel-head">
+        <h2>Halaman</h2>
+        <button class="icon-btn" id="addPageBtn" title="Tambah halaman">+</button>
+      </div>
+      <div id="pageList" class="page-list"></div>
+
+      <div class="panel-section">
+        <h3 class="section-label">Grid HP</h3>
+        <select id="columnsSelect">
+          <option value="0">Otomatis</option>
+          <option value="2">2 kolom</option>
+          <option value="3">3 kolom</option>
+          <option value="4">4 kolom</option>
+          <option value="5">5 kolom</option>
+          <option value="6">6 kolom</option>
+        </select>
+      </div>
+
+      <div class="panel-section">
+        <h3 class="section-label">Keamanan</h3>
+        <input type="text" id="pinInput" placeholder="PIN (kosong = tanpa PIN)" autocomplete="off">
+        <p class="connect-hint">Jika diisi, HP & editor harus memasukkan PIN ini. Melindungi dari perangkat lain di Wi-Fi yang sama.</p>
+      </div>
+
+      <div class="connect-card">
+        <h3>Hubungkan HP</h3>
+        <p class="connect-url" id="phoneUrl">…</p>
+        <div class="connect-row">
+          <button class="btn btn-small" id="copyUrlBtn">Salin URL</button>
+          <a class="btn btn-small btn-ghost" id="openPhoneLink" href="/" target="_blank" rel="noopener">Buka HP</a>
+        </div>
+        <img id="qrImg" class="qr-img" alt="QR code URL" hidden>
+        <p class="connect-hint">HP dan PC harus tersambung ke Wi-Fi yang sama.</p>
+      </div>
+    </aside>
+
+    <section class="panel grid-panel">
+      <div class="panel-head">
+        <h2 id="gridTitle">Tombol</h2>
+        <span class="muted" id="gridSubtitle"></span>
+      </div>
+      <div class="editor-grid" id="editorGrid"></div>
+    </section>
+
+    <aside class="panel inspector-panel">
+      <div class="panel-head">
+        <h2>Properti</h2>
+      </div>
+      <div id="inspector" class="inspector"></div>
+    </aside>
+  </main>
+
+  <aside class="preview-drawer" id="previewDrawer" hidden>
+    <div class="preview-head">
+      <span class="section-label">Preview // HP</span>
+      <button class="btn btn-ghost btn-small" id="closePreviewBtn">Tutup</button>
+    </div>
+    <div class="phone-frame">
+      <div class="phone-screen" id="previewContent"></div>
+    </div>
+  </aside>
+
+  <div class="pin-gate" id="pinGate" hidden>
+    <div class="pin-card">
+      <span class="pin-badge">// TERKUNCI</span>
+      <h2>PIN Diperlukan</h2>
+      <p>Masukkan PIN untuk membuka editor.</p>
+      <input id="pinGateInput" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN">
+      <button id="pinGateSubmit" class="btn btn-lime">Buka Editor</button>
+      <p class="pin-error" id="pinGateError" hidden>PIN salah, coba lagi.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/js/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#f3efe6">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Phone Stream Deck</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="deck-body">
+  <header class="deck-header">
+    <div class="deck-brand">
+      <span class="led off" id="brandLed"></span>
+      DECK<span class="dim">/HP</span>
+    </div>
+    <nav class="page-tabs" id="pageTabs"></nav>
+    <button class="icon-btn" id="fullscreenBtn" title="Layar penuh" aria-label="Layar penuh">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/>
+      </svg>
+    </button>
+  </header>
+
+  <main class="deck-grid" id="grid"></main>
+
+  <footer class="deck-footer">
+    <span id="connStatus" class="conn conn-off">Menghubungkan</span>
+    <span id="pageDots" class="page-dots"></span>
+    <span id="clock" class="clock">--:--</span>
+  </footer>
+
+  <div class="pin-gate" id="pinGate" hidden>
+    <div class="pin-card">
+      <span class="pin-badge">// TERKUNCI</span>
+      <h2>PIN Diperlukan</h2>
+      <p>Masukkan PIN yang diatur di editor PC untuk membuka deck ini.</p>
+      <input id="pinInput" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN">
+      <button id="pinSubmit" class="btn btn-lime">Buka Deck</button>
+      <p class="pin-error" id="pinError" hidden>PIN salah, coba lagi.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/js/deck.js"></script>
+</body>
+</html>

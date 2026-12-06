@@ -1,0 +1,11 @@
+# Data lokal & runtime
+logs/
+config/*.bak
+
+# OS & editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
+*.swp
