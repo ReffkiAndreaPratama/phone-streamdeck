@@ -104,6 +104,36 @@
     });
   }
 
+  // ---------------- monitor PC ----------------
+  let monitorTimer = null;
+
+  async function pollMonitor() {
+    try {
+      const res = await fetch('/api/monitor', { cache: 'no-store' });
+      if (!res.ok) return;
+      const m = await res.json();
+      document.querySelectorAll('.monitor-tile').forEach((el) => {
+        const cpu = el.querySelector('.mon-cpu');
+        const ram = el.querySelector('.mon-ram');
+        const disk = el.querySelector('.mon-disk');
+        if (cpu) cpu.textContent = (m.cpu == null ? '--' : m.cpu) + '%';
+        if (ram) ram.textContent = (m.ram == null ? '--' : m.ram.percent) + '%';
+        if (disk) disk.textContent = (m.disk == null ? '--' : m.disk.percent) + '%';
+      });
+    } catch (err) { /* diabaikan */ }
+  }
+
+  function ensureMonitorPolling() {
+    const hasTile = document.querySelector('.monitor-tile');
+    if (hasTile && !monitorTimer) {
+      pollMonitor();
+      monitorTimer = setInterval(pollMonitor, 2000);
+    } else if (!hasTile && monitorTimer) {
+      clearInterval(monitorTimer);
+      monitorTimer = null;
+    }
+  }
+
   function currentPage() {
     if (!state.config) return null;
     return state.config.pages.find((p) => p.id === state.pageId) || state.config.pages[0] || null;
@@ -173,6 +203,20 @@
         return;
       }
 
+      if (action.type === 'monitor') {
+        el.classList.add('monitor-tile');
+        el.style.setProperty('--key-color', '#161612');
+        const show = action.show || 'all';
+        let rows = '';
+        if (show === 'all' || show === 'cpu') rows += '<span class="mon-row"><span class="mon-key">CPU</span><span class="mon-val mon-cpu">--%</span></span>';
+        if (show === 'all' || show === 'ram') rows += '<span class="mon-row"><span class="mon-key">RAM</span><span class="mon-val mon-ram">--%</span></span>';
+        if (show === 'all' || show === 'disk') rows += '<span class="mon-row"><span class="mon-key">DSK</span><span class="mon-val mon-disk">--%</span></span>';
+        screen.innerHTML = rows;
+        el.appendChild(screen);
+        gridEl.appendChild(el);
+        return;
+      }
+
       const icon = document.createElement('span');
       icon.className = 'deck-icon';
       icon.textContent = button.icon || '⚡';
@@ -208,6 +252,7 @@
 
     applyToggles();
     updateClocks();
+    ensureMonitorPolling();
   }
 
   function render() {

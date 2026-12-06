@@ -11,25 +11,9 @@
                                           "icon":  "??",
                                           "color":  "#e74c3c",
                                           "action":  {
-                                                         "type":  "toggle",
-                                                         "on":  {
-                                                                    "type":  "hotkey",
-                                                                    "keys":  "ctrl+shift+m",
-                                                                    "focusWindow":  ""
-                                                                },
-                                                         "off":  {
-                                                                     "type":  "hotkey",
-                                                                     "keys":  "",
-                                                                     "focusWindow":  ""
-                                                                 }
-                                                     },
-                                          "size":  "normal",
-                                          "confirm":  true,
-                                          "actionHold":  {
-                                                             "type":  "text",
-                                                             "text":  "halo hold",
-                                                             "focusWindow":  ""
-                                                         }
+                                                         "type":  "hotkey",
+                                                         "keys":  "ctrl+shift+m"
+                                                     }
                                       },
                                       {
                                           "id":  "b2",
@@ -39,9 +23,7 @@
                                           "action":  {
                                                          "type":  "hotkey",
                                                          "keys":  "playpause"
-                                                     },
-                                          "size":  "normal",
-                                          "confirm":  false
+                                                     }
                                       },
                                       {
                                           "id":  "b3",
@@ -51,9 +33,7 @@
                                           "action":  {
                                                          "type":  "hotkey",
                                                          "keys":  "volumedown"
-                                                     },
-                                          "size":  "normal",
-                                          "confirm":  false
+                                                     }
                                       },
                                       {
                                           "id":  "b4",
@@ -63,9 +43,7 @@
                                           "action":  {
                                                          "type":  "hotkey",
                                                          "keys":  "volumeup"
-                                                     },
-                                          "size":  "normal",
-                                          "confirm":  false
+                                                     }
                                       },
                                       {
                                           "id":  "b5",
@@ -75,9 +53,7 @@
                                           "action":  {
                                                          "type":  "app",
                                                          "target":  "notepad.exe"
-                                                     },
-                                          "size":  "normal",
-                                          "confirm":  false
+                                                     }
                                       },
                                       {
                                           "id":  "b6",
@@ -87,9 +63,7 @@
                                           "action":  {
                                                          "type":  "command",
                                                          "command":  "rundll32.exe user32.dll,LockWorkStation"
-                                                     },
-                                          "size":  "normal",
-                                          "confirm":  false
+                                                     }
                                       },
                                       {
                                           "id":  "b7",
@@ -104,8 +78,7 @@
                                                          "password":  "",
                                                          "requestType":  "ToggleRecord",
                                                          "requestData":  ""
-                                                     },
-                                          "confirm":  false
+                                                     }
                                       }
                                   ]
                   },
@@ -121,9 +94,7 @@
                                           "action":  {
                                                          "type":  "hotkey",
                                                          "keys":  "prevtrack"
-                                                     },
-                                          "size":  "normal",
-                                          "confirm":  false
+                                                     }
                                       },
                                       {
                                           "id":  "m2",
@@ -133,9 +104,7 @@
                                           "action":  {
                                                          "type":  "hotkey",
                                                          "keys":  "nexttrack"
-                                                     },
-                                          "size":  "normal",
-                                          "confirm":  false
+                                                     }
                                       },
                                       {
                                           "id":  "m3",
@@ -145,9 +114,7 @@
                                           "action":  {
                                                          "type":  "hotkey",
                                                          "keys":  "volumemute"
-                                                     },
-                                          "size":  "normal",
-                                          "confirm":  false
+                                                     }
                                       },
                                       {
                                           "id":  "m4",
@@ -157,8 +124,18 @@
                                           "size":  "wide",
                                           "action":  {
                                                          "type":  "clock"
-                                                     },
-                                          "confirm":  false
+                                                     }
+                                      },
+                                      {
+                                          "id":  "m5",
+                                          "label":  "Monitor",
+                                          "icon":  "??",
+                                          "color":  "#2c3e50",
+                                          "size":  "wide",
+                                          "action":  {
+                                                         "type":  "monitor",
+                                                         "show":  "all"
+                                                     }
                                       }
                                   ]
                   }

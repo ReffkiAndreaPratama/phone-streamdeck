@@ -104,6 +104,29 @@ function Invoke-Route {
             return
         }
 
+        if ($path -eq '/api/monitor') {
+            if ($method -ne 'GET') {
+                Send-JsonResponse -Stream $Stream -StatusCode 405 -Data @{ ok = $false; message = 'Gunakan GET' }
+                return
+            }
+            $result = @{ ok = $true }
+            try { $result.cpu = [int](Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'" -ErrorAction Stop).PercentProcessorTime } catch { $result.cpu = $null }
+            try {
+                $os = Get-CimInstance Win32_OperatingSystem -ErrorAction Stop
+                $totalMb = [math]::Round($os.TotalVisibleMemorySize / 1024)
+                $freeMb = [math]::Round($os.FreePhysicalMemory / 1024)
+                $percent = 0
+                if ($totalMb -gt 0) { $percent = [math]::Round(($totalMb - $freeMb) / $totalMb * 100) }
+                $result.ram = @{ usedMb = ($totalMb - $freeMb); totalMb = $totalMb; percent = $percent }
+            } catch { $result.ram = $null }
+            try {
+                $drive = Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='C:'" -ErrorAction Stop
+                $result.disk = @{ percent = [math]::Round(($drive.Size - $drive.FreeSpace) / $drive.Size * 100); freeGb = [math]::Round($drive.FreeSpace / 1GB, 1) }
+            } catch { $result.disk = $null }
+            Send-JsonResponse -Stream $Stream -Data $result
+            return
+        }
+
         if ($path -eq '/api/press') {
             if ($method -ne 'POST') {
                 Send-JsonResponse -Stream $Stream -StatusCode 405 -Data @{ ok = $false; message = 'Gunakan POST' }

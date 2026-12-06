@@ -23,11 +23,12 @@
     { id: 'obs', label: 'OBS WebSocket', short: 'OBS' },
     { id: 'iot', label: 'IOT Hub (lampu / relay)', short: 'IOT' },
     { id: 'toggle', label: 'Toggle (ON / OFF)', short: 'TOGGLE' },
+    { id: 'monitor', label: 'Widget Monitor PC', short: 'MON' },
     { id: 'sequence', label: 'Sequence (multi-aksi)', short: 'SEQ' },
     { id: 'clock', label: 'Jam (widget)', short: 'CLOCK' },
   ];
 
-  const STEP_TYPES = ACTION_TYPES.filter((t) => t.id !== 'sequence' && t.id !== 'toggle' && t.id !== 'clock').concat([
+  const STEP_TYPES = ACTION_TYPES.filter((t) => !['sequence', 'toggle', 'clock', 'monitor'].includes(t.id)).concat([
     { id: 'delay', label: 'Jeda (delay)', short: 'WAIT' },
   ]);
 
@@ -42,6 +43,7 @@
     toggle: { type: 'toggle', on: { type: 'hotkey', keys: '', focusWindow: '' }, off: { type: 'hotkey', keys: '', focusWindow: '' } },
     sequence: { type: 'sequence', steps: [] },
     clock: { type: 'clock' },
+    monitor: { type: 'monitor', show: 'all' },
     delay: { type: 'delay', ms: 400 },
   };
 
@@ -454,6 +456,14 @@
             `<span class="clock-date">widget</span></span></span>`;
           return;
         }
+        if (b.action && b.action.type === 'monitor') {
+          html += `<span class="deck-btn monitor-tile${sizeCls}" style="--key-color:#161612">` +
+            `<span class="deck-screen">` +
+            `<span class="mon-row"><span class="mon-key">CPU</span><span class="mon-val">--%</span></span>` +
+            `<span class="mon-row"><span class="mon-key">RAM</span><span class="mon-val">--%</span></span>` +
+            `</span></span>`;
+          return;
+        }
         html += `<span class="deck-btn${sizeCls}${darkCls}" style="--key-color:${esc(b.color)}">` +
           `<span class="deck-screen"><span class="deck-icon">${esc(b.icon)}</span>` +
           `<span class="deck-label">${esc(b.label)}</span></span></span>`;
@@ -553,6 +563,15 @@
 
       case 'clock':
         return '<div class="hint">Widget jam: menampilkan waktu & tanggal di HP. Tidak bisa ditekan dan tidak memakai ikon.</div>';
+
+      case 'monitor':
+        return fieldHtml('Tampilkan', selectHtml(p + 'show', a.show || 'all', [
+            { id: 'all', label: 'Semua (CPU, RAM, Disk)' },
+            { id: 'cpu', label: 'CPU saja' },
+            { id: 'ram', label: 'RAM saja' },
+            { id: 'disk', label: 'Disk C: saja' },
+          ]),
+          'Nilai diambil langsung dari PC yang menjalankan server (diperbarui tiap 2 detik).');
 
       case 'toggle':
         return '<div class="field"><label>Aksi saat ON</label>' + nestedActionHtml(a.on, p + 'on.', 'ON') + '</div>' +

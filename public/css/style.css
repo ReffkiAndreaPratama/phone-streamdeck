@@ -270,6 +270,21 @@ button { font-family: inherit; color: inherit; }
   color: var(--ink-2);
 }
 
+/* monitor widget */
+.deck-btn.monitor-tile { cursor: default; }
+.monitor-tile .deck-screen { justify-content: center; gap: 5px; color: var(--lime); }
+.mon-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  width: 100%;
+  gap: 6px;
+  font-family: var(--mono);
+  padding: 0 6px;
+}
+.mon-key { font-size: 9px; font-weight: 800; letter-spacing: .1em; opacity: .55; }
+.mon-val { font-size: clamp(12px, 4.8vw, 19px); font-weight: 700; font-variant-numeric: tabular-nums; }
+
 /* key sizes */
 .deck-btn.span-wide, .editor-tile.span-wide { grid-column: span 2; aspect-ratio: 2 / 1; }
 .deck-btn.span-tall, .editor-tile.span-tall { grid-row: span 2; aspect-ratio: 1 / 2; }
