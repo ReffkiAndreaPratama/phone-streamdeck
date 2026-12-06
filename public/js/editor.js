@@ -21,6 +21,7 @@
     { id: 'command', label: 'Perintah PowerShell', short: 'CMD' },
     { id: 'http', label: 'HTTP Request', short: 'HTTP' },
     { id: 'obs', label: 'OBS WebSocket', short: 'OBS' },
+    { id: 'iot', label: 'IOT Hub (lampu / relay)', short: 'IOT' },
     { id: 'toggle', label: 'Toggle (ON / OFF)', short: 'TOGGLE' },
     { id: 'sequence', label: 'Sequence (multi-aksi)', short: 'SEQ' },
     { id: 'clock', label: 'Jam (widget)', short: 'CLOCK' },
@@ -37,6 +38,7 @@
     command: { type: 'command', command: '' },
     http: { type: 'http', url: '', method: 'GET', headers: '', body: '', ignoreSsl: false },
     obs: { type: 'obs', host: '127.0.0.1', port: 4455, password: '', requestType: 'ToggleRecord', requestData: '' },
+    iot: { type: 'iot', url: 'http://192.168.1.36:8745', deviceId: '', state: 'toggle' },
     toggle: { type: 'toggle', on: { type: 'hotkey', keys: '', focusWindow: '' }, off: { type: 'hotkey', keys: '', focusWindow: '' } },
     sequence: { type: 'sequence', steps: [] },
     clock: { type: 'clock' },
@@ -534,6 +536,17 @@
             'Contoh: ToggleRecord, ToggleStream, SetCurrentProgramScene.') +
           fieldHtml('Request data (JSON, opsional)', textareaHtml(p + 'requestData', a.requestData, '{"sceneName": "Main"}'),
             'Beberapa request butuh data, mis. SetCurrentProgramScene → {"sceneName":"…"}.');
+
+      case 'iot':
+        return fieldHtml('URL IOT Hub', inputHtml(p + 'url', a.url, { placeholder: 'http://192.168.1.36:8745' }),
+            'Alamat server iot-hub di PC.') +
+          fieldHtml('Device ID', inputHtml(p + 'deviceId', a.deviceId, { placeholder: 'lampu-kamar' }),
+            'Nama perangkat seperti di <b>config/hub.json</b> milik iot-hub.') +
+          fieldHtml('Aksi perangkat', selectHtml(p + 'state', a.state || 'toggle', [
+            { id: 'toggle', label: 'Toggle (balik)' },
+            { id: 'on', label: 'Nyalakan (on)' },
+            { id: 'off', label: 'Matikan (off)' },
+          ]));
 
       case 'delay':
         return fieldHtml('Jeda (ms)', inputHtml(p + 'ms', a.ms || 400, { type: 'number' }), 'Berhenti sejenak sebelum langkah berikutnya.');

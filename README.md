@@ -51,6 +51,7 @@ Start-Process powershell -Verb RunAs -ArgumentList '-ExecutionPolicy','Bypass','
 | `command`   | Jalankan perintah PowerShell tersembunyi                           |
 | `http`      | Request HTTP (GET/POST/PUT/DELETE) untuk perangkat pintar / API    |
 | `obs`       | Kontrol OBS lewat WebSocket v5 (ganti scene, record, stream, mute) |
+| `iot`       | Kontrol perangkat di IOT Hub (lampu/relay) - hub di PC           |
 | `toggle`    | Tombol ON/OFF: aksi berbeda saat ON dan OFF, indikator hijau saat ON |
 | `sequence`  | Rangkaian beberapa aksi berurutan, mis. buka app → jeda → ketik    |
 | `clock`     | Widget jam & tanggal (tidak bisa ditekan)                          |

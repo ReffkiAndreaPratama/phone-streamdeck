@@ -110,6 +110,36 @@ function Invoke-DeckAction {
             }
             'http' { return Invoke-HttpAction -Action $Action }
             'obs' { return Invoke-ObsAction -Action $Action }
+            'iot' {
+                $hubUrl = [string]$Action.url
+                if (-not $hubUrl) { return @{ ok = $false; message = 'URL hub IOT kosong' } }
+                $hubUrl = $hubUrl.TrimEnd('/')
+
+                if ($Action.deviceId) {
+                    $deviceState = 'toggle'
+                    if ($Action.state) { $deviceState = [string]$Action.state }
+                    $endpoint = "$hubUrl/api/devices/" + [uri]::EscapeDataString([string]$Action.deviceId)
+                    $body = (@{ state = $deviceState } | ConvertTo-Json -Compress)
+                } elseif ($Action.sensorId) {
+                    $endpoint = "$hubUrl/api/sensors/" + [uri]::EscapeDataString([string]$Action.sensorId)
+                    $body = '{}'
+                    if ($Action.data) { $body = [string]$Action.data }
+                } else {
+                    return @{ ok = $false; message = 'Isi deviceId atau sensorId untuk aksi IOT' }
+                }
+
+                try {
+                    # timeout lebih panjang dari hub (hub bisa menunggu URL perangkat ~8 dtk)
+                    $resp = Invoke-WebRequest -Uri $endpoint -Method Post -Body $body -ContentType 'application/json' -UseBasicParsing -TimeoutSec 20
+                    $data = $resp.Content | ConvertFrom-Json
+                    $msg = 'IOT ok'
+                    if ($data.state) { $msg = "IOT: $($data.deviceId) $($data.state)" }
+                    if ($data.device -and -not $data.device.ok) { $msg = "IOT: state $($data.state), perangkat gagal: $($data.device.message)" }
+                    return @{ ok = $true; message = $msg }
+                } catch {
+                    return @{ ok = $false; message = ("Hub IOT gagal: " + $_.Exception.Message) }
+                }
+            }
             'delay' {
                 $ms = 400
                 if ($Action.ms) { $ms = [int]$Action.ms }
