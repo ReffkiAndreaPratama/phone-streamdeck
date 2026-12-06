@@ -1,155 +1,168 @@
 # Phone Stream Deck
 
-Ubah HP jadi stream deck untuk mengontrol PC — tanpa instal aplikasi di HP, tanpa Node/Python.
-Cukup PowerShell bawaan Windows.
+[![Platform](https://img.shields.io/badge/platform-Windows-0078D4)](#requirements)
+[![PowerShell](https://img.shields.io/badge/powershell-5.1%2B-blue)](#requirements)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+Turn your phone into a stream deck to control your PC - no app to install on the phone,
+no Node/Python. Just the PowerShell that ships with Windows.
 
 ```
-HP (browser)  ──Wi-Fi──►  Server PowerShell di PC  ──►  shortcut keyboard / app / perintah / HTTP / OBS
-PC (editor)   ◄─────────  config/deck.json
+Phone (browser)  ──Wi-Fi──►  PowerShell server on PC  ──►  keyboard shortcut / app / command / HTTP / OBS
+PC (editor)      ◄─────────  config/deck.json
 ```
 
-## Cara pakai
+## Requirements
 
-1. Double-click **`Start-StreamDeck.bat`** (paling mudah), atau jalankan di PowerShell:
+- Windows 10/11 with Windows PowerShell 5.1+
+- Phone and PC on the same Wi-Fi network
+
+## Usage
+
+1. Double-click **`Start-StreamDeck.bat`** (easiest), or run in PowerShell:
 
    ```powershell
    .\Start-StreamDeck.ps1
    ```
 
-   Jika muncul error *execution policy*, gunakan file `.bat` di atas, atau:
+   If you get an *execution policy* error, use the `.bat` file above, or:
 
    ```powershell
    powershell -ExecutionPolicy Bypass -File .\Start-StreamDeck.ps1
    ```
 
-3. Editor konfigurasi otomatis terbuka di PC: `http://localhost:8735/editor`
-4. Di HP (Wi-Fi yang sama), buka URL yang muncul di terminal, mis. `http://192.168.1.5:8735/`
-5. Tambahkan ke Home Screen HP supaya terasa seperti aplikasi.
+2. The config editor opens automatically on the PC: `http://localhost:8735/editor`
+3. On the phone (same Wi-Fi), open the URL shown in the terminal, e.g. `http://192.168.1.5:8735/`
+4. Add it to the phone's Home Screen so it feels like an app.
 
-### Opsi launcher
+### Launcher options
 
-| Opsi           | Fungsi                                              |
-| -------------- | --------------------------------------------------- |
-| `-Port 8740`   | Ganti port server                                   |
-| `-NoBrowser`   | Jangan buka editor otomatis                          |
-| `-FirewallRule`| Tambah aturan firewall (jalankan sebagai Admin)      |
+| Option           | Function                                            |
+| ---------------- | --------------------------------------------------- |
+| `-Port 8740`     | Use a different server port                         |
+| `-NoBrowser`     | Don't open the editor automatically                 |
+| `-FirewallRule`  | Add a firewall rule (run as Admin)                   |
 
-Kalau HP tidak bisa terhubung, biasanya Windows Firewall memblokir. Paling mudah:
-jalankan sekali sebagai Administrator dengan `-FirewallRule`:
+If the phone cannot connect, Windows Firewall is usually blocking it. Easiest: run once as
+Administrator with `-FirewallRule`:
 
 ```powershell
 Start-Process powershell -Verb RunAs -ArgumentList '-ExecutionPolicy','Bypass','-File',"$PWD\Start-StreamDeck.ps1",'-FirewallRule'
 ```
 
-## Jenis aksi tombol
+## Button action types
 
-| Tipe        | Keterangan                                                        |
+| Type        | Description                                                       |
 | ----------- | ----------------------------------------------------------------- |
-| `hotkey`    | Kirim shortcut keyboard, mis. `ctrl+shift+m`, `win+d`, `playpause` |
-| `text`      | Ketik teks ke jendela aktif                                        |
-| `app`       | Buka aplikasi, file, folder, atau URL                              |
-| `command`   | Jalankan perintah PowerShell tersembunyi                           |
-| `http`      | Request HTTP (GET/POST/PUT/DELETE) untuk perangkat pintar / API    |
-| `obs`       | Kontrol OBS lewat WebSocket v5 (ganti scene, record, stream, mute) |
-| `iot`       | Kontrol perangkat di IOT Hub (lampu/relay) - hub di PC           |
-| `toggle`    | Tombol ON/OFF: aksi berbeda saat ON dan OFF, indikator hijau saat ON |
-| `sequence`  | Rangkaian beberapa aksi berurutan, mis. buka app → jeda → ketik    |
-| `clock`     | Widget jam & tanggal (tidak bisa ditekan)                          |
-| `delay`     | Jeda (milidetik) — dipakai di dalam sequence                       |
+| `hotkey`    | Send a keyboard shortcut, e.g. `ctrl+shift+m`, `win+d`, `playpause` |
+| `text`      | Type text into the active window                                   |
+| `app`       | Open an application, file, folder or URL                          |
+| `command`   | Run a hidden PowerShell command                                   |
+| `http`      | HTTP request (GET/POST/PUT/DELETE) for smart devices / APIs       |
+| `obs`       | Control OBS over WebSocket v5 (switch scene, record, stream, mute) |
+| `iot`       | Control devices in IOT Hub (lights/relays) - hub on the PC         |
+| `toggle`    | ON/OFF button: different action when ON and OFF, green indicator when ON |
+| `sequence`  | A series of actions, e.g. open app → wait → type                   |
+| `clock`     | Clock & date widget (not pressable)                                |
+| `delay`     | Pause (milliseconds) - used inside a sequence                      |
 
-Selain itu tiap tombol bisa punya:
-- **Aksi hold** — aksi lain saat tombol ditahan (±0,5 detik)
-- **Konfirmasi** — harus ditekan dua kali sebelum dijalankan (aman untuk aksi berbahaya)
+Each button can also have:
+- **Hold action** - another action while the button is held (±0.5 s)
+- **Confirmation** - must be pressed twice before running (safe for dangerous actions)
 
-Contoh `command` berguna:
+Useful `command` examples:
 
 ```powershell
-rundll32.exe user32.dll,LockWorkStation                 # kunci PC
+rundll32.exe user32.dll,LockWorkStation                 # lock the PC
 (New-Object -ComObject WScript.Shell).SendKeys([char]175) # media play/pause
-shutdown /s /t 0                                        # matikan PC
+shutdown /s /t 0                                        # shut down the PC
 ```
 
 ## OBS
 
-1. Di OBS: **Tools → WebSocket Server Settings** → aktifkan, catat port (default 4455) dan password.
-2. Di editor tombol, pilih tipe **OBS WebSocket**, isi host/port/password.
-3. Isi Request, mis. `ToggleRecord`, `ToggleStream`, `SetCurrentProgramScene` dengan request data
-   `{"sceneName":"Main"}`.
+1. In OBS: **Tools → WebSocket Server Settings** → enable, note the port (default 4455) and password.
+2. In the button editor, pick the **OBS WebSocket** type, fill in host/port/password.
+3. Fill in the Request, e.g. `ToggleRecord`, `ToggleStream`, `SetCurrentProgramScene` with request
+   data `{"sceneName":"Main"}`.
 
-## Fitur editor
+## Editor features
 
-- **Ukuran tombol**: normal, lebar (2×1), tinggi (1×2), besar (2×2)
-- **Toggle ON/OFF**, **aksi hold**, **konfirmasi dua-tekan**, **widget jam**
-- **Drag & drop**: urutkan tombol di grid dan halaman di panel kiri
-- **Undo / redo** (`Ctrl+Z` / `Ctrl+Y`), simpan paksa `Ctrl+S`
-- **Copy / paste tombol** (`Ctrl+C` / `Ctrl+V`)
-- **▶ Tes**: jalankan aksi tombol langsung dari editor sebelum dipakai di HP
-- **Preview**: pratinjau tampilan HP persis seperti di layar HP
-- **Sequence**: gabungkan beberapa aksi + jeda dalam satu tombol
-- **Grid HP**: atur jumlah kolom tampilan HP (otomatis / 2–6)
-- **PIN**: kunci deck & editor dengan PIN sederhana
-- **Duplikat** tombol atau halaman, impor/ekspor JSON
+- **Button size**: normal, wide (2×1), tall (1×2), big (2×2)
+- **Toggle ON/OFF**, **hold action**, **two-press confirmation**, **clock widget**
+- **Drag & drop**: reorder buttons in the grid and pages in the left panel
+- **Undo / redo** (`Ctrl+Z` / `Ctrl+Y`), force save `Ctrl+S`
+- **Copy / paste buttons** (`Ctrl+C` / `Ctrl+V`)
+- **▶ Test**: run a button action right from the editor before using it on the phone
+- **Preview**: phone view exactly as it looks on the phone screen
+- **Sequence**: combine several actions + delays in one button
+- **Phone grid**: set the number of columns on the phone (auto / 2–6)
+- **PIN**: lock the deck & editor with a simple PIN
+- **Duplicate** buttons or pages, import/export JSON
 
-Di HP: geser (swipe) kiri/kanan untuk pindah halaman, indikator titik halaman di footer.
-Bisa dipasang ke Home Screen (PWA) - ikon & offline shell sudah disiapkan.
+On the phone: swipe left/right to change pages, page dots in the footer.
+Can be installed to the Home Screen (PWA) - icon & offline shell included.
 
-## Keamanan
+## Security
 
-Atur **PIN** di panel kiri editor (bagian Keamanan). Jika diisi, semua API yang bisa
-mengubah/menjalankan sesuatu (`/api/config`, `/api/press`, `/api/test`, `/api/states`)
-memerlukan PIN - HP dan editor akan menampilkan layar kunci. Halaman tampilan tetap bisa
-dibuka, tetapi tidak bisa mengirim aksi tanpa PIN.
+Set a **PIN** in the left panel of the editor (Security section). If set, all APIs that can
+change/execute something (`/api/config`, `/api/press`, `/api/test`, `/api/states`) require the
+PIN - the phone and editor show a lock screen. The display page can still be opened, but cannot
+send actions without the PIN.
 
-PIN ini sederhana, bukan pengganti keamanan jaringan: tetap gunakan Wi-Fi rumah yang
-terpercaya dan jangan buka port server ke internet.
+The PIN is simple and not a replacement for network security: use a trusted home Wi-Fi and
+never expose the server port to the internet.
 
-## Tes mandiri
+## Self test
 
-Jalankan sekali untuk memastikan semuanya sehat:
+Run once to make sure everything is healthy:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\Test-Deck.ps1
 ```
 
-Skrip ini menyalakan server sementara di port terpisah dan menguji API, file statis,
-eksekusi aksi, error handling, dan simpan config.
+The script starts a temporary server on a separate port and tests the API, static files,
+action execution, error handling and config saving.
 
-## Shortcut keyboard yang didukung
+## Supported keyboard shortcuts
 
-Semua huruf & angka, `F1`–`F24`, dan nama: `ctrl`, `shift`, `alt`, `win`, `enter`, `tab`, `esc`,
+All letters & digits, `F1`–`F24`, and names: `ctrl`, `shift`, `alt`, `win`, `enter`, `tab`, `esc`,
 `space`, `backspace`, `delete`, `insert`, `up/down/left/right`, `home`, `end`, `pageup`, `pagedown`,
-`printscreen`, `playpause`, `nexttrack`, `prevtrack`, `volumemute`, `volumeup`, `volumedown`, dll.
+`printscreen`, `playpause`, `nexttrack`, `prevtrack`, `volumemute`, `volumeup`, `volumedown`, etc.
 
-Catatan: shortcut dikirim ke jendela yang sedang aktif di PC. Gunakan opsi *Fokus jendela*
-untuk mengaktifkan jendela tertentu dulu.
+Note: shortcuts are sent to the window that is active on the PC. Use the *Focus window* option
+to activate a specific window first.
 
-## Struktur project
+## Project structure
 
 ```
 Start-StreamDeck.ps1      launcher + server
 server/
-  HttpServer.ps1          HTTP server ringan (TcpListener, tanpa admin)
-  Routes.ps1              API + file statis
-  Config.ps1              baca/tulis config, cari IP LAN
+  HttpServer.ps1          lightweight HTTP server (TcpListener, no admin)
+  Routes.ps1              API + static files
+  Config.ps1              read/write config, find LAN IP
 actions/
-  Actions.ps1             dispatcher aksi
-  Hotkey.ps1              shortcut & ketik teks (SendInput)
-  Obs.ps1                 klien OBS WebSocket v5
+  Actions.ps1             action dispatcher
+  Hotkey.ps1              shortcuts & text typing (SendInput)
+  Obs.ps1                 OBS WebSocket v5 client
 public/
-  index.html              tampilan HP (deck)
-  editor.html             editor konfigurasi
+  index.html              phone view (deck)
+  editor.html             config editor
   css/style.css
   js/deck.js
   js/editor.js
-config/deck.json          konfigurasi halaman & tombol
+config/deck.json          pages & buttons configuration
 ```
 
-Config bisa diedit lewat editor, atau langsung di `config/deck.json` (format JSON).
-Gunakan tombol **Ekspor / Impor** di editor untuk backup.
+Config can be edited through the editor, or directly in `config/deck.json` (JSON format).
+Use the **Export / Import** buttons in the editor for backup.
 
 ## Troubleshooting
 
-- **HP tidak bisa buka URL** → pastikan satu Wi-Fi, cek firewall (lihat di atas), coba `ping` IP PC dari HP.
-- **Shortcut tidak jalan** → klik dulu jendela target di PC; atau isi *Fokus jendela*.
-- **OBS gagal konek** → pastikan WebSocket server aktif & password benar.
-- **Port dipakai** → jalankan dengan `-Port` lain, mis. `-Port 8740`.
+- **Phone can't open the URL** → make sure it's the same Wi-Fi, check the firewall (see above), try `ping` the PC IP from the phone.
+- **Shortcut doesn't work** → click the target window on the PC first; or fill in *Focus window*.
+- **OBS fails to connect** → make sure the WebSocket server is enabled & the password is right.
+- **Port in use** → run with another `-Port`, e.g. `-Port 8740`.
+
+## License
+
+MIT - see [LICENSE](LICENSE).
